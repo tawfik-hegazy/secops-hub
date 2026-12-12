@@ -1,0 +1,330 @@
+/* SecOps Hub v2.0 — Enterprise Security Operations Design System (Bootstrap 5 Layer) */
+
+:root {
+  --sec-navy: #0f2744;
+  --sec-navy-dark: #0a1b30;
+  --sec-navy-soft: #1a3a63;
+  --sec-surface: #f4f6f9;
+  --sec-paper: #ffffff;
+  --sec-border: #d8e0ea;
+  --sec-ink: #132236;
+  --sec-muted: #52637a;
+  --sec-accent: #1d4ed8;
+
+  --sev-critical-fg: #991b1b;
+  --sev-critical-bg: #fef2f2;
+  --sev-critical-bd: #fecaca;
+
+  --sev-high-fg: #9a3412;
+  --sev-high-bg: #fff7ed;
+  --sev-high-bd: #fed7aa;
+
+  --sev-medium-fg: #854d0e;
+  --sev-medium-bg: #fefce8;
+  --sev-medium-bd: #fef08a;
+
+  --sev-low-fg: #065f46;
+  --sev-low-bg: #ecfdf5;
+  --sev-low-bd: #a7f3d0;
+}
+
+html, body {
+  background-color: var(--sec-surface);
+  color: var(--sec-ink);
+  font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-data {
+  font-family: "Cascadia Mono", "Consolas", "Liberation Mono", monospace;
+  font-size: 0.85em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary Navigation */
+.secops-navbar {
+  background-color: var(--sec-navy);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.secops-navbar .navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+.secops-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 0.9rem;
+  margin-right: 0.5rem;
+}
+
+.secops-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.secops-navbar .nav-link:hover,
+.secops-navbar .nav-link:focus {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.secops-navbar .nav-link.active {
+  color: #ffffff;
+  background-color: rgba(37, 99, 235, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.35);
+}
+
+.persona-select {
+  background-color: var(--sec-navy-soft);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.82rem;
+  max-width: 260px;
+}
+
+.persona-select:focus {
+  background-color: var(--sec-navy-soft);
+  color: #ffffff;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 0.2rem rgba(96, 165, 250, 0.25);
+}
+
+.persona-select option {
+  background-color: var(--sec-navy);
+  color: #ffffff;
+}
+
+/* Structured Enterprise Surfaces */
+.sec-panel {
+  background-color: var(--sec-paper);
+  border: 1px solid var(--sec-border);
+  border-radius: 8px;
+}
+
+.sec-panel-header {
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid var(--sec-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sec-panel-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--sec-ink);
+  margin: 0;
+}
+
+/* KPI Strip */
+.kpi-strip {
+  background-color: var(--sec-paper);
+  border: 1px solid var(--sec-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.kpi-cell {
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--sec-border);
+}
+
+@media (min-width: 768px) {
+  .kpi-cell {
+    border-bottom: 0;
+    border-right: 1px solid var(--sec-border);
+  }
+  .kpi-cell:last-child {
+    border-right: 0;
+  }
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  color: var(--sec-muted);
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.kpi-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--sec-navy);
+  letter-spacing: -0.02em;
+}
+
+.kpi-meta {
+  font-size: 0.78rem;
+  color: var(--sec-muted);
+  margin-top: 0.35rem;
+}
+
+/* Severity & Status Badges */
+.badge-sev {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.24rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-sev-CRITICAL { color: var(--sev-critical-fg); background: var(--sev-critical-bg); border-color: var(--sev-critical-bd); }
+.badge-sev-HIGH     { color: var(--sev-high-fg);     background: var(--sev-high-bg);     border-color: var(--sev-high-bd); }
+.badge-sev-MEDIUM   { color: var(--sev-medium-fg);   background: var(--sev-medium-bg);   border-color: var(--sev-medium-bd); }
+.badge-sev-LOW      { color: var(--sev-low-fg);      background: var(--sev-low-bg);      border-color: var(--sev-low-bd); }
+
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.24rem 0.55rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.badge-status-OPEN                 { background: #e0e7ff; color: #1e3a8a; }
+.badge-status-IN_PROGRESS          { background: #fef3c7; color: #92400e; }
+.badge-status-PENDING_VERIFICATION { background: #ede9fe; color: #5b21b6; }
+.badge-status-RISK_ACCEPTED        { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+.badge-status-CLOSED               { background: #d1fae5; color: #065f46; }
+
+/* Workspace Ticket List */
+.ticket-item {
+  border-bottom: 1px solid var(--sec-border);
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+  background-color: var(--sec-paper);
+}
+
+.ticket-item:last-child {
+  border-bottom: 0;
+}
+
+.ticket-item:hover {
+  background-color: #f8fafc;
+}
+
+.ticket-item.active {
+  background-color: #eff6ff;
+  box-shadow: inset 3px 0 0 var(--sec-accent);
+}
+
+.ticket-list-scroll {
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 991.98px) {
+  .ticket-list-scroll {
+    max-height: 44vh;
+  }
+}
+
+.sla-pill {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.18rem 0.45rem;
+  border-radius: 4px;
+}
+
+.sla-overdue { background: #fee2e2; color: #991b1b; }
+.sla-warn    { background: #ffedd5; color: #9a3412; }
+.sla-ok      { background: #e2e8f0; color: #334155; }
+
+/* Tables */
+.secops-table {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
+
+.secops-table thead th {
+  background-color: #f8fafc;
+  color: var(--sec-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--sec-border);
+  white-space: nowrap;
+}
+
+.secops-table tbody td {
+  vertical-align: middle;
+  border-color: #edf1f7;
+}
+
+/* Comment Thread */
+.comment-entry {
+  border-left: 3px solid var(--sec-border);
+  padding: 0.55rem 0.85rem;
+  background: #f8fafc;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 0.6rem;
+}
+
+/* Code / JSON Editor */
+.json-console-input {
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  font-size: 0.83rem;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 6px;
+}
+
+.json-console-input:focus {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+}
+
+/* Toast Area */
+#secopsToastContainer {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 1090;
+  max-width: min(420px, calc(100vw - 2rem));
+}
+
+/* Print Stylesheet for PDF Compliance Export (REQ-SYS-503) */
+@media print {
+  .secops-navbar,
+  .no-print,
+  #secopsToastContainer {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .sec-panel, .kpi-strip {
+    border-color: #94a3b8 !important;
+    break-inside: avoid;
+  }
+}

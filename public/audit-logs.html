@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Immutable Audit Logs — SecOps Hub</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/secops.css">
+</head>
+<body>
+  <div id="secopsNavHost"></div>
+
+  <main class="container-fluid px-3 px-lg-4 py-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+      <div>
+        <h1 class="h4 fw-bold mb-1">Tamper-Evident Immutable Audit Trail</h1>
+        <p class="text-secondary small mb-0">Append-only compliance ledger (ISO/IEC 27001 &amp; SOC 2 Type II). Updates and deletions are blocked at both API and database trigger layers.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2 no-print">
+        <button id="testDeleteImmutabilityBtn" type="button" class="btn btn-outline-danger btn-sm">
+          <i class="bi bi-shield-lock me-1"></i>Test Delete Prevention (TC-13)
+        </button>
+        <button id="testPutImmutabilityBtn" type="button" class="btn btn-outline-warning btn-sm">
+          <i class="bi bi-lock me-1"></i>Test Update Prevention
+        </button>
+        <button id="exportAuditCsvBtn" type="button" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-download me-1"></i>Export Audit CSV
+        </button>
+      </div>
+    </div>
+
+    <div id="immutabilityResultBox" class="alert d-none small mb-3" role="alert"></div>
+    <div id="auditAccessError" class="alert alert-warning d-none small mb-3" role="alert"></div>
+
+    <section class="sec-panel">
+      <div class="sec-panel-header">
+        <h2 class="sec-panel-title">Audit Entries (<span id="auditCount" class="tabular-nums">0</span>)</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <select id="auditActionFilter" class="form-select form-select-sm" style="width:auto;" aria-label="Filter by audit action">
+            <option value="">All Actions</option>
+            <option value="TICKET_CREATED">TICKET_CREATED</option>
+            <option value="SCAN_INGESTED_TICKET">SCAN_INGESTED_TICKET</option>
+            <option value="SCAN_DEDUPLICATED">SCAN_DEDUPLICATED</option>
+            <option value="STATUS_CHANGE">STATUS_CHANGE</option>
+            <option value="TICKET_VERIFIED_CLOSED">TICKET_VERIFIED_CLOSED</option>
+            <option value="TICKET_REOPENED">TICKET_REOPENED</option>
+            <option value="SLA_ESCALATION_CHECK">SLA_ESCALATION_CHECK</option>
+            <option value="RBAC_USER_CREATED">RBAC_USER_CREATED</option>
+            <option value="RBAC_UPDATED">RBAC_UPDATED</option>
+            <option value="AUTH_LOGIN">AUTH_LOGIN</option>
+          </select>
+          <input id="auditSearchInput" type="search" class="form-control form-control-sm" style="width:200px;" placeholder="Search actor, CVE, value…">
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover secops-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Actor</th>
+              <th>Action</th>
+              <th>CVE</th>
+              <th>Attribute</th>
+              <th>Old Value</th>
+              <th>New Value</th>
+              <th>IP</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody">
+            <tr><td colspan="8" class="text-center text-secondary py-4">Loading immutable audit trail…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app-core.js"></script>
+  <script src="/js/audit-logs.js"></script>
+</body>
+</html>

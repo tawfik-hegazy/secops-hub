@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Executive Dashboard — SecOps Hub</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/secops.css">
+</head>
+<body>
+  <div id="secopsNavHost"></div>
+
+  <main class="container-fluid px-3 px-lg-4 py-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+      <div>
+        <h1 class="h4 fw-bold mb-1">Executive Security Risk Dashboard</h1>
+        <p class="text-secondary small mb-0">Live vulnerability posture, SLA compliance, and remediation velocity across enterprise assets.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2 no-print">
+        <button id="exportCsvBtn" type="button" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-file-earmark-spreadsheet me-1"></i>Export CSV
+        </button>
+        <button id="exportPdfBtn" type="button" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-printer me-1"></i>Print / Save PDF
+        </button>
+        <a href="/index.html" class="btn btn-primary btn-sm">
+          <i class="bi bi-plus-lg me-1"></i>Open Ticket Workspace
+        </a>
+      </div>
+    </div>
+
+    <!-- KPI Strip (REQ-SYS-501) -->
+    <section class="kpi-strip mb-4" aria-label="Executive Risk KPIs">
+      <div class="row g-0">
+        <div class="col-12 col-md-3 kpi-cell">
+          <div class="kpi-label">Open Vulnerabilities</div>
+          <div id="kpiOpenCount" class="kpi-value tabular-nums">—</div>
+          <div id="kpiOpenMeta" class="kpi-meta tabular-nums">Loading posture…</div>
+        </div>
+        <div class="col-12 col-md-3 kpi-cell">
+          <div class="kpi-label">Mean Time To Remediate (MTTR)</div>
+          <div id="kpiMttr" class="kpi-value tabular-nums">—</div>
+          <div id="kpiMttrMeta" class="kpi-meta tabular-nums">Across verified closures</div>
+        </div>
+        <div class="col-12 col-md-3 kpi-cell">
+          <div class="kpi-label">Composite Exposure Score</div>
+          <div id="kpiExposure" class="kpi-value tabular-nums">—</div>
+          <div id="kpiExposureMeta" class="kpi-meta">Weighted by CVSS &amp; asset tier</div>
+        </div>
+        <div class="col-12 col-md-3 kpi-cell">
+          <div class="kpi-label">SLA Compliance Rate</div>
+          <div id="kpiSlaRate" class="kpi-value tabular-nums">—</div>
+          <div id="kpiSlaMeta" class="kpi-meta tabular-nums">Target remediation window adherence</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Attribute Filter Bar (REQ-SYS-502 / TC-12) -->
+    <section class="sec-panel p-3 mb-4 no-print" aria-label="Dashboard Filters">
+      <div class="row g-2 align-items-end">
+        <div class="col-12 col-sm-6 col-lg-2">
+          <label for="filterSeverity" class="form-label small fw-semibold mb-1">Severity</label>
+          <select id="filterSeverity" class="form-select form-select-sm">
+            <option value="">All Severities</option>
+            <option value="CRITICAL">CRITICAL</option>
+            <option value="HIGH">HIGH</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="LOW">LOW</option>
+          </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-2">
+          <label for="filterCriticality" class="form-label small fw-semibold mb-1">Asset Criticality</label>
+          <select id="filterCriticality" class="form-select form-select-sm">
+            <option value="">All Asset Tiers</option>
+            <option value="TIER_1_CRITICAL">Tier 1 — Critical</option>
+            <option value="TIER_2_HIGH">Tier 2 — High</option>
+            <option value="TIER_3_MEDIUM">Tier 3 — Medium</option>
+            <option value="TIER_4_LOW">Tier 4 — Low</option>
+          </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-2">
+          <label for="filterStatus" class="form-label small fw-semibold mb-1">Lifecycle Status</label>
+          <select id="filterStatus" class="form-select form-select-sm">
+            <option value="">All States</option>
+            <option value="OPEN">OPEN</option>
+            <option value="IN_PROGRESS">IN PROGRESS</option>
+            <option value="PENDING_VERIFICATION">PENDING VERIFICATION</option>
+            <option value="RISK_ACCEPTED">RISK ACCEPTED</option>
+            <option value="CLOSED">CLOSED</option>
+          </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <label for="filterOwner" class="form-label small fw-semibold mb-1">Assigned Owner</label>
+          <select id="filterOwner" class="form-select form-select-sm">
+            <option value="">All Owners</option>
+          </select>
+        </div>
+        <div class="col-12 col-lg-3 d-flex gap-2">
+          <input id="filterSearch" type="search" class="form-control form-control-sm" placeholder="Search CVE, title, asset…">
+          <button id="clearFiltersBtn" type="button" class="btn btn-light btn-sm border text-nowrap">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts & Breakdown Row -->
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-lg-7">
+        <div class="sec-panel h-100">
+          <div class="sec-panel-header">
+            <h2 class="sec-panel-title">Severity Distribution</h2>
+            <span id="queryLatencyBadge" class="small text-secondary tabular-nums">Query: — ms</span>
+          </div>
+          <div class="p-3">
+            <canvas id="severityChartCanvas" height="190" style="width:100%; max-height:210px;"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-5">
+        <div class="sec-panel h-100">
+          <div class="sec-panel-header">
+            <h2 class="sec-panel-title">Lifecycle Breakdown</h2>
+            <span class="small text-secondary">Active &amp; closed states</span>
+          </div>
+          <div id="lifecycleBreakdownBody" class="p-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtered Vulnerability Register -->
+    <section class="sec-panel">
+      <div class="sec-panel-header">
+        <h2 class="sec-panel-title">Vulnerability Register (<span id="registerCount" class="tabular-nums">0</span>)</h2>
+        <span class="small text-secondary">Click any ticket to inspect or update lifecycle</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover secops-table">
+          <thead>
+            <tr>
+              <th>CVE ID</th>
+              <th>Title &amp; Asset</th>
+              <th>CVSS</th>
+              <th>Severity</th>
+              <th>Status</th>
+              <th>Count</th>
+              <th>Owner</th>
+              <th>SLA Window</th>
+            </tr>
+          </thead>
+          <tbody id="dashboardTableBody">
+            <tr><td colspan="8" class="text-center text-secondary py-4">Loading vulnerability metrics…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app-core.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

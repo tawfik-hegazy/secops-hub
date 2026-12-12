@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SLA &amp; Escalation Alerts — SecOps Hub</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/secops.css">
+</head>
+<body>
+  <div id="secopsNavHost"></div>
+
+  <main class="container-fluid px-3 px-lg-4 py-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+      <div>
+        <h1 class="h4 fw-bold mb-1">Automated Alerting &amp; SLA Escalation Engine</h1>
+        <p class="text-secondary small mb-0">Dispatch assignment alerts, 48-hour SLA warnings, CISO overdue breach escalations, and 90-day risk acceptance expirations.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button id="runSlaCheckBtn" type="button" class="btn btn-primary btn-sm">
+          <i class="bi bi-lightning-charge me-1"></i>Run SLA Escalation Check
+        </button>
+      </div>
+    </div>
+
+    <div id="slaCheckSummary" class="alert alert-info d-none small mb-3" role="status"></div>
+
+    <section class="sec-panel">
+      <div class="sec-panel-header">
+        <h2 class="sec-panel-title">Dispatched Notifications (<span id="notifCount" class="tabular-nums">0</span>)</h2>
+        <select id="notifTypeFilter" class="form-select form-select-sm" style="width:auto;" aria-label="Filter notifications by type">
+          <option value="">All Alert Types</option>
+          <option value="ASSIGNMENT_ALERT">Assignment Alerts</option>
+          <option value="SLA_WARNING_48H">48-Hour SLA Warnings</option>
+          <option value="SLA_BREACH_ESCALATION">CISO SLA Breach Escalations</option>
+          <option value="VERIFICATION_REQUESTED">Verification Requested</option>
+          <option value="VERIFICATION_REJECTED_REOPEN">Verification Rejected / Reopened</option>
+          <option value="TICKET_VERIFIED_CLOSED">Ticket Verified &amp; Closed</option>
+          <option value="UNASSIGNED_CRITICAL_24H">Unassigned Critical >24h</option>
+        </select>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover secops-table">
+          <thead>
+            <tr>
+              <th>Sent At</th>
+              <th>Alert Type</th>
+              <th>Channel</th>
+              <th>CVE &amp; Severity</th>
+              <th>Recipient</th>
+              <th>Summary</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="notificationsTableBody">
+            <tr><td colspan="7" class="text-center text-secondary py-4">Loading notifications…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app-core.js"></script>
+  <script src="/js/alerts.js"></script>
+</body>
+</html>

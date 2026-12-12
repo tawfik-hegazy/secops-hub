@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scanner Ingestion &amp; Deduplication — SecOps Hub</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/secops.css">
+</head>
+<body>
+  <div id="secopsNavHost"></div>
+
+  <main class="container-fluid px-3 px-lg-4 py-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+      <div>
+        <h1 class="h4 fw-bold mb-1">Automated Scanner Ingestion &amp; Deduplication</h1>
+        <p class="text-secondary small mb-0">Submit token-authenticated JSON scan batches to <code>POST /api/v1/vulnerabilities/ingest</code> with active <code>(cve_id + asset_id)</code> deduplication.</p>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12 col-lg-7">
+        <div class="sec-panel p-3">
+          <div class="mb-3">
+            <label for="scannerTokenInput" class="form-label small fw-semibold">Scanner API Bearer Token (<code>Authorization: Bearer ...</code>)</label>
+            <div class="input-group input-group-sm">
+              <input id="scannerTokenInput" type="text" class="form-control font-mono-data" value="secops-scanner-token-2026">
+              <button id="setValidTokenBtn" type="button" class="btn btn-outline-secondary">Valid Token</button>
+              <button id="setInvalidTokenBtn" type="button" class="btn btn-outline-danger">Invalid Token (Test 401)</button>
+            </div>
+          </div>
+
+          <div class="mb-2 d-flex flex-wrap gap-2">
+            <button id="presetBatchNewBtn" type="button" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-file-code me-1"></i>Load 2-CVE Batch (TC-03)
+            </button>
+            <button id="presetDedupBtn" type="button" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-layers me-1"></i>Load Dedup Re-Scan (TC-04)
+            </button>
+          </div>
+
+          <div class="mb-3">
+            <label for="scannerPayloadInput" class="form-label small fw-semibold">Scanner JSON Payload (Qualys / Tenable / Snyk)</label>
+            <textarea id="scannerPayloadInput" class="form-control json-console-input" rows="13"></textarea>
+          </div>
+
+          <button id="submitIngestBtn" type="button" class="btn btn-primary">
+            <i class="bi bi-cloud-arrow-up me-1"></i>Ingest JSON Batch
+          </button>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <div class="sec-panel h-100">
+          <div class="sec-panel-header">
+            <h2 class="sec-panel-title">Ingestion Response &amp; Deduplication Summary</h2>
+            <span id="ingestHttpBadge" class="badge text-bg-light border">Idle</span>
+          </div>
+          <div id="ingestResultContainer" class="p-3 small text-secondary">
+            Submit a JSON scan batch to inspect newly created tickets, auto-mapped asset owners, SLA calculations, and active deduplication counters.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app-core.js"></script>
+  <script src="/js/ingestion.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+demos
+data
+tests
+node_modules
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

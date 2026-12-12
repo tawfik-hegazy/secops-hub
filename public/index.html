@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vulnerability &amp; Ticket Workspace — SecOps Hub</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/secops.css">
+</head>
+<body>
+  <div id="secopsNavHost"></div>
+
+  <main class="container-fluid px-3 px-lg-4 py-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+      <div>
+        <h1 class="h4 fw-bold mb-1">Vulnerability &amp; Ticket Workspace</h1>
+        <p class="text-secondary small mb-0">Log findings with automatic CVSS-to-SLA mapping, track patches, and enforce role-gated verification.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button id="openLogModalBtn" type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#logVulnModal">
+          <i class="bi bi-plus-circle me-1"></i>Log Vulnerability
+        </button>
+      </div>
+    </div>
+
+    <!-- Split-Pane Workspace (Section 3.1) -->
+    <div class="row g-3">
+      <!-- Left Pane: Ticket Queue -->
+      <div class="col-12 col-lg-5">
+        <div class="sec-panel">
+          <div class="sec-panel-header">
+            <h2 class="sec-panel-title">Ticket Queue (<span id="queueCount" class="tabular-nums">0</span>)</h2>
+            <div class="d-flex gap-2">
+              <select id="wsStatusFilter" class="form-select form-select-sm" style="width:auto;" aria-label="Filter queue by status">
+                <option value="">All States</option>
+                <option value="OPEN">OPEN</option>
+                <option value="IN_PROGRESS">IN PROGRESS</option>
+                <option value="PENDING_VERIFICATION">PENDING VERIFICATION</option>
+                <option value="RISK_ACCEPTED">RISK ACCEPTED</option>
+                <option value="CLOSED">CLOSED</option>
+              </select>
+              <select id="wsSeverityFilter" class="form-select form-select-sm" style="width:auto;" aria-label="Filter queue by severity">
+                <option value="">All Sev</option>
+                <option value="CRITICAL">CRITICAL</option>
+                <option value="HIGH">HIGH</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="LOW">LOW</option>
+              </select>
+            </div>
+          </div>
+          <div class="p-2 border-bottom bg-light">
+            <input id="wsSearchInput" type="search" class="form-control form-control-sm" placeholder="Filter by CVE ID, title, or asset…">
+          </div>
+          <div id="ticketQueueList" class="ticket-list-scroll">
+            <div class="p-4 text-center text-secondary small">Loading tickets…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Pane: Ticket Details, Lifecycle Controls & Remediation Comments -->
+      <div class="col-12 col-lg-7">
+        <div id="ticketDetailPanel" class="sec-panel p-4">
+          <div class="text-center text-secondary py-5">
+            <i class="bi bi-shield-exclamation fs-2 d-block mb-2"></i>
+            Select a vulnerability ticket from the queue to view details, update lifecycle status, or verify remediation.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Log Vulnerability Modal (Module 1: REQ-SYS-101..103 / TC-01 & TC-02) -->
+  <div class="modal fade" id="logVulnModal" tabindex="-1" aria-labelledby="logVulnModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="logVulnModalLabel">Log New Vulnerability</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="logVulnForm" novalidate>
+          <div class="modal-body">
+            <div id="logVulnError" class="alert alert-danger d-none py-2 small" role="alert"></div>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="vulnCveInput" class="form-label fw-semibold small">CVE Reference ID</label>
+                <input id="vulnCveInput" type="text" class="form-control font-mono-data" placeholder="CVE-2026-31892" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="vulnAssetSelect" class="form-label fw-semibold small">Target Asset (Auto-Maps Owner)</label>
+                <select id="vulnAssetSelect" class="form-select" required></select>
+                <div id="assetOwnerPreview" class="form-text small"></div>
+              </div>
+              <div class="col-12">
+                <label for="vulnTitleInput" class="form-label fw-semibold small">Vulnerability Title</label>
+                <input id="vulnTitleInput" type="text" class="form-control" placeholder="OpenSSL Remote Buffer Overflow on Core Auth Gateway" required>
+              </div>
+              <div class="col-12 col-md-5">
+                <label for="vulnCvssInput" class="form-label fw-semibold small">CVSS v3.1/v4.0 Score (0.0 – 10.0)</label>
+                <input id="vulnCvssInput" type="number" step="0.1" class="form-control tabular-nums" placeholder="9.8" required>
+              </div>
+              <div class="col-12 col-md-7">
+                <label class="form-label fw-semibold small">Calculated Severity &amp; SLA Preview</label>
+                <div id="cvssSlaPreview" class="p-2 rounded border bg-light small">
+                  Enter a CVSS score between 0.0 and 10.0 to preview severity and remediation deadline.
+                </div>
+              </div>
+              <div class="col-12">
+                <label for="vulnDescInput" class="form-label fw-semibold small">Technical Description &amp; Impact</label>
+                <textarea id="vulnDescInput" class="form-control" rows="3" placeholder="Describe affected service, exploit path, and recommended mitigation." required></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+            <button id="submitLogVulnBtn" type="submit" class="btn btn-primary">Create Vulnerability Ticket</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app-core.js"></script>
+  <script src="/js/workspace.js"></script>
+</body>
+</html>

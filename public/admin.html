@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users, RBAC &amp; Assets — SecOps Hub</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/secops.css">
+</head>
+<body>
+  <div id="secopsNavHost"></div>
+
+  <main class="container-fluid px-3 px-lg-4 py-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+      <div>
+        <h1 class="h4 fw-bold mb-1">Users, RBAC &amp; Asset Ownership Catalog</h1>
+        <p class="text-secondary small mb-0">Manage the 6 RBAC user classes (UC-07) and inspect CMDB asset-to-developer routing rules.</p>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-lg-8">
+        <div class="sec-panel">
+          <div class="sec-panel-header">
+            <h2 class="sec-panel-title">User Accounts &amp; Assigned Roles</h2>
+            <span class="small text-secondary">Only System Administrator can create or modify accounts</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover secops-table">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTableBody">
+                <tr><td colspan="5" class="text-center text-secondary py-4">Loading users…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <div class="sec-panel p-3">
+          <h2 class="sec-panel-title mb-2">Provision New User (UC-07)</h2>
+          <div id="createUserError" class="alert alert-danger d-none py-2 small"></div>
+          <form id="createUserForm" novalidate>
+            <div class="mb-2">
+              <label for="newUsername" class="form-label small fw-semibold mb-1">Username</label>
+              <input id="newUsername" type="text" class="form-control form-control-sm" placeholder="amr.analyst" required>
+            </div>
+            <div class="mb-2">
+              <label for="newFullName" class="form-label small fw-semibold mb-1">Full Name</label>
+              <input id="newFullName" type="text" class="form-control form-control-sm" placeholder="Amr Mohamed Nasr-Eldin" required>
+            </div>
+            <div class="mb-2">
+              <label for="newEmail" class="form-label small fw-semibold mb-1">Email</label>
+              <input id="newEmail" type="email" class="form-control form-control-sm" placeholder="amr.analyst@secopshub.local" required>
+            </div>
+            <div class="mb-2">
+              <label for="newPassword" class="form-label small fw-semibold mb-1">Initial Password</label>
+              <input id="newPassword" type="password" class="form-control form-control-sm" value="SecOps@2026!" required>
+            </div>
+            <div class="mb-3">
+              <label for="newRoleSelect" class="form-label small fw-semibold mb-1">RBAC Role</label>
+              <select id="newRoleSelect" class="form-select form-select-sm"></select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm w-100">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <section class="sec-panel">
+      <div class="sec-panel-header">
+        <h2 class="sec-panel-title">Asset Ownership Store (CMDB)</h2>
+        <span class="small text-secondary">Drives automatic IT Developer assignment (REQ-SYS-102)</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover secops-table">
+          <thead>
+            <tr>
+              <th>Asset Name</th>
+              <th>IP Address</th>
+              <th>FQDN</th>
+              <th>Environment</th>
+              <th>Criticality</th>
+              <th>Designated Owner</th>
+            </tr>
+          </thead>
+          <tbody id="adminAssetsTableBody">
+            <tr><td colspan="6" class="text-center text-secondary py-4">Loading assets…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app-core.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

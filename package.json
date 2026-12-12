@@ -1,0 +1,28 @@
+{
+  "name": "secops-hub",
+  "version": "2.0.0",
+  "description": "IT Security Vulnerability & Incident Tracking Platform (SecOps Hub) - IEEE Std 830-1998 SRS v2.0 Implementation",
+  "main": "src/server.js",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/db/seed.js",
+    "test:api": "node tests/run-api-tests.js",
+    "test:e2e": "node tests/run-e2e-and-record.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0",
+    "pptxgenjs": "^4.0.1"
+  }
+}
